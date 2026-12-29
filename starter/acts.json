@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "project": "The Last Winding",
+  "acts": [
+    {
+      "index": 1,
+      "title": "The Backstage Door",
+      "subtitle": "The pit crew has heard the clock stop.",
+      "enemies": [
+        { "id": "usher", "name": "Gilt Usher", "role": "duelist", "hp": 38, "attack": 13, "intent": "jab", "color": "#e8bc75" },
+        { "id": "skater", "name": "Spring Skater", "role": "hunter", "hp": 32, "attack": 15, "intent": "low", "color": "#f0767f" },
+        { "id": "chorus", "name": "Ash Chorus", "role": "sweeper", "hp": 24, "attack": 6, "intent": "sweep", "color": "#a9a8bf" }
+      ]
+    },
+    {
+      "index": 2,
+      "title": "The Fly Loft",
+      "subtitle": "A counterweight is falling through the rigging.",
+      "enemies": [
+        { "id": "bellows", "name": "Bellows Hound", "role": "charger", "hp": 48, "attack": 16, "intent": "charge", "color": "#fa846d" },
+        { "id": "needle", "name": "Needle Usher", "role": "duelist", "hp": 46, "attack": 15, "intent": "jab", "color": "#8fd2c5" }
+      ]
+    },
+    {
+      "index": 3,
+      "title": "The Silent Finale",
+      "subtitle": "The Regent winds the last measure by hand.",
+      "enemies": [
+        { "id": "regent", "name": "The Clock Regent", "role": "boss", "hp": 165, "attack": 25, "intent": "boss", "color": "#efcf88" },
+        { "id": "leftspring", "name": "Left Main-Spring", "role": "hunter", "hp": 34, "attack": 12, "intent": "low", "color": "#80a8e8" },
+        { "id": "rightspring", "name": "Right Main-Spring", "role": "duelist", "hp": 30, "attack": 12, "intent": "jab", "color": "#cf89d0" }
+      ]
+    }
+  ]
+}

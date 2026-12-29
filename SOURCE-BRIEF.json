@@ -1,0 +1,17 @@
+{
+  "project": "The Last Winding",
+  "engine": "PlayCanvas",
+  "engine_version": "2.25.0",
+  "genre": "turn-based RPG",
+  "difficulty": "hard",
+  "acts": 3,
+  "brief": "starter/01_原始需求.md",
+  "acceptance": "ACCEPTANCE.md",
+  "runtime": "README.md",
+  "entry": "index.html",
+  "tests": [
+    "node tests/verify.mjs",
+    "node tests/server-smoke.mjs"
+  ],
+  "origin": "Original project scenario. Fictional clockwork theatre, fixed order and no random damage rolls."
+}

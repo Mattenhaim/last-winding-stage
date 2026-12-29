@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "project": "The Last Winding",
+  "displayLanguage": "en",
+  "openingState": {
+    "actIndex": 0,
+    "round": 1,
+    "beat": 1,
+    "beatCap": 3,
+    "initiativeOrder": ["nera", "rill", "otti"],
+    "startingHp": "each character starts at maxHp",
+    "startingGuard": 0
+  },
+  "characters": [
+    { "id": "nera", "name": "Nera Vale", "role": "Counterweight", "maxHp": 74, "glyph": "N", "color": "#e8a65d" },
+    { "id": "rill", "name": "Rill Quill", "role": "Needlewright", "maxHp": 58, "glyph": "R", "color": "#6bd7d0" },
+    { "id": "otti", "name": "Otti Bell", "role": "Cantor", "maxHp": 60, "glyph": "O", "color": "#c29aff" }
+  ]
+}

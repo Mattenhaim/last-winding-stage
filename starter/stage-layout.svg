@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">The Last Winding stage composition</title>
+  <desc id="desc">Original top-down design guide for a clockwork theatre battle stage.</desc>
+  <defs>
+    <linearGradient id="backdrop" x2="0" y2="1">
+      <stop stop-color="#18272a"/>
+      <stop offset="1" stop-color="#0d1417"/>
+    </linearGradient>
+    <linearGradient id="floor" x2="0" y2="1">
+      <stop stop-color="#6a4a36"/>
+      <stop offset="1" stop-color="#2b2527"/>
+    </linearGradient>
+    <radialGradient id="spot">
+      <stop stop-color="#eed79c" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#eed79c" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="boards" width="120" height="48" patternUnits="userSpaceOnUse">
+      <path d="M0 0H120M0 24H120M60 0V24M20 24V48" fill="none" stroke="#ddb17b" stroke-opacity=".16"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="720" fill="url(#backdrop)"/>
+  <path d="M70 90H1130V570H70Z" fill="#10191c" stroke="#d9b778" stroke-width="3"/>
+  <g id="left-wing">
+    <path d="M70 92H195V568H70Z" fill="#632f35"/>
+    <path d="M82 103Q165 150 111 214T150 324T102 445T183 558H70V92Z" fill="#a34f50" opacity=".72"/>
+    <path d="M185 92V568" stroke="#dbad70" stroke-width="6"/>
+  </g>
+  <g id="right-wing">
+    <path d="M1005 92H1130V568H1005Z" fill="#632f35"/>
+    <path d="M1020 98Q1080 158 1042 224T1090 342T1040 468T1120 555H1130V92Z" fill="#a34f50" opacity=".72"/>
+    <path d="M1015 92V568" stroke="#dbad70" stroke-width="6"/>
+  </g>
+  <g id="stage-floor">
+    <path d="M195 125H1005V568H195Z" fill="url(#floor)" stroke="#cba46c" stroke-width="2"/>
+    <path d="M195 125H1005V568H195Z" fill="url(#boards)"/>
+    <path d="M250 154H950M225 182H975M215 210H985M210 238H990M205 266H995M202 294H998M200 322H1000M202 350H998M205 378H995M210 406H990M215 434H985M225 462H975M250 490H950" stroke="#f1cf91" stroke-opacity=".11"/>
+  </g>
+  <ellipse cx="600" cy="336" rx="440" ry="230" fill="url(#spot)"/>
+  <g id="clock-tower" transform="translate(600 265)">
+    <path d="M-98 28L-80-92L-48-138H48L80-92L98 28Z" fill="#26363a" stroke="#e4c47e" stroke-width="4"/>
+    <path d="M-67-22H67V36H-67Z" fill="#172124" stroke="#b79258" stroke-width="3"/>
+    <circle r="48" fill="#101719" stroke="#e7c981" stroke-width="6"/>
+    <circle r="5" fill="#e7c981"/>
+    <path d="M0 0L-7-31M0 0L27 13" stroke="#e7c981" stroke-linecap="round" stroke-width="5"/>
+    <path d="M-27-49L-14-38M27-49L14-38M49-27L38-14M49 27L38 14M-49 27L-38 14M-49-27L-38-14" stroke="#d7b56f" stroke-width="3"/>
+    <path d="M-105 41H105" stroke="#d7b56f" stroke-width="7"/>
+  </g>
+  <g id="party-start" fill="#182a2c" stroke="#77d1c4" stroke-width="4">
+    <circle cx="350" cy="505" r="29"/><circle cx="430" cy="505" r="29"/><circle cx="510" cy="505" r="29"/>
+  </g>
+  <g fill="#e7c981" font-family="sans-serif" font-size="18" text-anchor="middle">
+    <text x="350" y="512">N</text><text x="430" y="512">R</text><text x="510" y="512">O</text>
+    <text x="430" y="552" letter-spacing="3">WOUNDING TROUPE</text>
+  </g>
+  <g id="foe-line" fill="#39272b" stroke="#e38a79" stroke-width="4">
+    <circle cx="670" cy="190" r="25"/><circle cx="750" cy="190" r="25"/><circle cx="830" cy="190" r="25"/>
+  </g>
+  <path d="M670 230V250M750 230V250M830 230V250" stroke="#e38a79" stroke-width="2" stroke-dasharray="5 7"/>
+  <g fill="#e7c981">
+    <path d="M600 77l-8-18h16z"/><path d="M600 593l-8 18h16z"/>
+    <path d="M580 610H620M590 620H610" stroke="#e7c981" stroke-width="3"/>
+  </g>
+  <g id="act-areas" font-family="sans-serif" fill="#d5c5a0">
+    <text x="600" y="42" text-anchor="middle" font-size="16" letter-spacing="5">THE CLOCK TOWER THEATRE · STAGE PLAN</text>
+    <text x="130" y="622" text-anchor="middle" font-size="14" letter-spacing="2">LEFT WING</text>
+    <text x="600" y="662" text-anchor="middle" font-size="14" letter-spacing="3">PLAYING DECK · THREE ACTS SHARE ONE STAGE</text>
+    <text x="1070" y="622" text-anchor="middle" font-size="14" letter-spacing="2">RIGHT WING</text>
+    <text x="600" y="142" text-anchor="middle" font-size="12" letter-spacing="2">CLOCKWORK COMPANY</text>
+  </g>
+  <path d="M250 580H950" stroke="#d9b778" stroke-opacity=".45"/>
+</svg>

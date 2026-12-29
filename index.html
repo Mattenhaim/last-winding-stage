@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10171a">
+  <title>The Last Winding — a PlayCanvas tactical RPG</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell" aria-label="The Last Winding game">
+    <header class="masthead">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true"><span></span><b></b></div>
+        <div><div class="eyebrow">A CLOCK-TOWER TACTICS TALE</div><h1>THE LAST <i>WINDING</i></h1></div>
+      </div>
+      <div class="act-lockup">
+        <div class="eyebrow" id="waveLabel">ACT I · THE BACKSTAGE DOOR</div>
+        <div class="act-subtitle" id="waveSubtitle">The pit crew has heard the clock stop.</div>
+      </div>
+      <div class="tempo-lockup" aria-label="Beat resource">
+        <span class="eyebrow">BEAT</span>
+        <div class="beat-pips" id="beatPips" aria-hidden="true"></div>
+        <strong id="beatCount">1 / 3</strong>
+      </div>
+    </header>
+
+    <section class="playfield">
+      <div class="stage-frame">
+        <div class="stage-topline">
+          <div class="stage-stamp"><span class="live-dot"></span><span id="stagePhase">THE HOUSE IS LISTENING</span></div>
+          <div class="stage-number" id="roundLabel">ROUND 01</div>
+        </div>
+        <canvas id="arena" aria-label="Three-dimensional PlayCanvas theatre battle scene" tabindex="0"></canvas>
+        <div class="stage-bottomline">
+          <span><b>LEFT WING</b> · THE WOUNDING TROUPE</span>
+          <span class="stage-emblem">✳</span>
+          <span><b>RIGHT WING</b> · THE CLOCKWORK COMPANY</span>
+        </div>
+        <div class="scene-note" id="sceneNote" aria-live="polite">Set the order, read the tells, take the stage.</div>
+      </div>
+
+      <aside class="readout" aria-label="Battle status">
+        <section class="readout-block crew-block">
+          <div class="section-title"><span>YOUR TROUPE</span><small>3 SEATS</small></div>
+          <div id="partyList" class="party-list"></div>
+        </section>
+        <section class="readout-block intent-block">
+          <div class="section-title"><span>THEIR NEXT CUE</span><small>PUBLIC TELL</small></div>
+          <div id="enemyList" class="enemy-list"></div>
+        </section>
+        <section class="readout-block log-block">
+          <div class="section-title"><span>STAGE DIRECTIONS</span><small>LIVE</small></div>
+          <ol id="battleLog" class="battle-log" aria-live="polite"></ol>
+        </section>
+      </aside>
+    </section>
+
+    <section class="command-deck" aria-label="Tactical command deck">
+      <div class="turn-row">
+        <div class="queue-area">
+          <div class="section-title queue-title"><span>INITIATIVE</span><small id="queueHint">ORDER SETS BEFORE FIRST MOVE</small></div>
+          <div id="timeline" class="timeline"></div>
+        </div>
+        <div class="active-actor" aria-live="polite">
+          <div class="eyebrow">NOW ON THE MARK</div>
+          <strong id="activeName">Nera Vale</strong>
+          <span id="activeRole">Counterweight · one action this round</span>
+        </div>
+      </div>
+      <div class="action-row">
+        <div class="action-copy"><div class="eyebrow">CHOOSE A CUE</div><p id="actionHint">Every actor acts once. A marked foe takes bonus damage on the next hit.</p></div>
+        <div id="actionButtons" class="action-buttons"></div>
+        <button class="reset-button" id="resetButton" type="button" title="Restart the encounter">↻ <span>RESET</span></button>
+      </div>
+    </section>
+    <footer class="footer-line"><span>ORIGINAL PLAYABLE REFERENCE · PLAYCANVAS 2.25.0</span><span>NO TRACKING · NO NETWORK ASSETS · MADE FOR A QUIET HOUSE</span></footer>
+  </main>
+
+  <div class="curtain" id="curtain" role="dialog" aria-modal="true" aria-labelledby="curtainTitle">
+    <div class="curtain-card">
+      <div class="eyebrow">A THREE ACT TACTICAL MINIATURE</div>
+      <h2 id="curtainTitle">The bell has<br><i>missed its cue.</i></h2>
+      <p>The clockwork company stole the finale and locked the tower. Lead three stagehands through three dangerous waves; protect the crew, break the wind-up, and return the last note to the house.</p>
+      <div class="curtain-rule"><span>01</span><p>Read the enemy tells before the round ends.</p></div>
+      <div class="curtain-rule"><span>02</span><p>Reorder the troupe before its first action.</p></div>
+      <div class="curtain-rule"><span>03</span><p>Spend Beat to cancel a cue or steady the whole crew.</p></div>
+      <button id="startButton" class="start-button" type="button">TAKE THE STAGE <span>→</span></button>
+      <div class="curtain-foot">THREE ACTS · NO RANDOM ROLLS · EVERY TELL IS HONEST</div>
+    </div>
+  </div>
+
+  <div id="endCurtain" class="end-curtain" hidden>
+    <div class="end-card"><div class="eyebrow" id="endEyebrow">HOUSE LIGHTS</div><h2 id="endTitle">The last note returned.</h2><p id="endText"></p><button id="againButton" class="start-button" type="button">WIND BACK THE HOUSE <span>↻</span></button></div>
+  </div>
+  <script type="module" src="/src/main.mjs"></script>
+</body>
+</html>
+

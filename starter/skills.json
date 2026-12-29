@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "project": "The Last Winding",
+  "displayLanguage": "en",
+  "skillLists": {
+    "nera": [
+      { "id": "lunge", "name": "Counterweight", "short": "LUNGE", "cost": 0, "target": "enemy", "text": "18 damage · gain 1 beat", "hint": "A clean hit that builds tempo." },
+      { "id": "brace", "name": "Catch the Fall", "short": "BRACE", "cost": 0, "target": "ally", "text": "Guard Nera 14 + ally 10", "hint": "Choose an ally; both guards last through the enemy phase." },
+      { "id": "sweep", "name": "Low Arc", "short": "LOW ARC", "cost": 0, "target": "none", "text": "10 damage to every foe", "hint": "Best when the stage is crowded." }
+    ],
+    "rill": [
+      { "id": "mark", "name": "Pinion Mark", "short": "MARK", "cost": 0, "target": "enemy", "text": "11 damage · next hit +8 · gain 1 beat", "hint": "Mark a dangerous target before a heavy strike." },
+      { "id": "snare", "name": "Tripline", "short": "TRIPLINE", "cost": 0, "target": "enemy", "text": "7 damage · weaken next hit by 8 · gain 1 beat", "hint": "A safe tempo builder against a looming attack." },
+      { "id": "patch", "name": "Pocket Mender", "short": "MENDER", "cost": 0, "target": "ally", "text": "Restore 16 HP to one ally", "hint": "Healing cannot exceed an ally’s maximum HP." }
+    ],
+    "otti": [
+      { "id": "harmonic", "name": "Copper Note", "short": "NOTE", "cost": 0, "target": "enemy", "text": "15 damage · marked foes take the mark bonus", "hint": "Reliable single-target pressure." },
+      { "id": "stun", "name": "Cut the Measure", "short": "CUT TIME", "cost": 1, "target": "enemy", "text": "12 damage · cancel that foe’s intent", "hint": "Spend 1 beat to silence a telegraphed move." },
+      { "id": "aria", "name": "House Refrain", "short": "REFRAIN", "cost": 1, "target": "none", "text": "Heal all 9 · guard all 5", "hint": "Spend 1 beat to blunt a sweep and recover." }
+    ]
+  }
+}
