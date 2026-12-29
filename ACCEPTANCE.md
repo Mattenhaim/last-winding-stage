@@ -23,3 +23,9 @@ First move Rill to the top of Initiative. In every step, the first named actor i
 | III / 4 | Repeat Mark → Counterweight → Cut the Measure on the Regent | Prevent the scepter cue and keep Beat flowing. |
 | III / 5 | Repeat Mark → Counterweight → Cut the Measure on the Regent | Continue the interrupt cycle. |
 | III / 6 | Rill **Pinion Mark** Clock Regent | The mark’s 11 damage ends the encounter before the Regent acts. |
+
+## 目标锁定与 Tripline 边界
+
+每轮开始时，单体敌方意图锁定当时公开的目标；该目标仍存活时，后续治疗或护盾变化不会改换目标。若它在敌人出手前倒下，剩余单体意图改打当时 **HP + guard 最低** 的存活队员；相同总值按队伍固定顺序。Tripline 令该敌人的下一次**实际攻击事件**减 8 并只消耗一次：单体攻击减该次命中的伤害；群攻（Ash Chorus、Bellows Hound 的 DROP、Clock Regent 的 BELL）对每名存活队员都按减后伤害结算。WIND 蓄势和被 Cut the Measure 打断的回合不算实际攻击，故不会消耗弱化；Hound 下次未被打断的 DROP 才消耗。
+
+`node tests/verify.mjs` 覆盖锁定目标、倒地目标替补、单体弱化、Chorus/Hound/Regent 群攻弱化，以及 WIND 和被打断后的保留状态。

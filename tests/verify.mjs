@@ -93,6 +93,90 @@ assert.equal(supportCase.party.find(p => p.id === 'rill').guard, 10);
 assert.equal(supportCase.act('rill', 'patch', 'nera').ok, true, 'Rill can repair an injured actor');
 assert.equal(supportCase.party.find(p => p.id === 'nera').hp, 58, 'Pocket Mender restores its stated 16 HP');
 
+// Single-target intent locks its previewed target for the round while that target stays alive.
+const lockedTarget = new GameState();
+lockedTarget.party.find(p=>p.id==='nera').hp=10;
+lockedTarget.enemies.filter(e=>e.id!=='skater').forEach(e=>{e.hp=0;e.alive=false;});
+lockedTarget.refreshIntents();
+assert.match(lockedTarget.enemies.find(e=>e.id==='skater').intentText,/at Nera Vale/);
+lockedTarget.party.find(p=>p.id==='nera').hp=74;
+lockedTarget.party.find(p=>p.id==='otti').hp=10;
+lockedTarget.resolveEnemyPhase();
+assert.equal(lockedTarget.party.find(p=>p.id==='nera').hp,59,'a living locked target is not retargeted mid-round');
+assert.equal(lockedTarget.party.find(p=>p.id==='otti').hp,10);
+
+// If the locked target falls before the attack, the replacement uses current HP + guard.
+const replacement = new GameState();
+replacement.waveIndex=2; replacement.round=3; replacement.spawnWave();
+replacement.enemies.filter(e=>e.id!=='leftspring').forEach(e=>{e.hp=0;e.alive=false;});
+replacement.party.find(p=>p.id==='nera').hp=62;
+replacement.party.find(p=>p.id==='rill').hp=1;
+replacement.party.find(p=>p.id==='otti').hp=60;
+replacement.party.find(p=>p.id==='otti').guard=5;
+replacement.refreshIntents();
+assert.match(replacement.enemies.find(e=>e.id==='leftspring').intentText,/at Rill Quill/);
+replacement.party.find(p=>p.id==='rill').hp=0;
+replacement.party.find(p=>p.id==='rill').alive=false;
+replacement.resolveEnemyPhase();
+assert.equal(replacement.party.find(p=>p.id==='nera').hp,50,'Nera is the lowest living HP+guard at fallback time');
+assert.deepEqual([replacement.party.find(p=>p.id==='otti').hp,replacement.party.find(p=>p.id==='otti').guard],[60,5]);
+
+// Tripline weakens one single-target attack by 8, once.
+const singleWeak = new GameState();
+singleWeak.party.find(p=>p.id==='nera').hp=40;
+singleWeak.enemies.filter(e=>e.id!=='skater').forEach(e=>{e.hp=0;e.alive=false;});
+singleWeak.refreshIntents();
+assert.equal(singleWeak.act('nera','brace','rill').ok,true);
+assert.equal(singleWeak.act('rill','snare','skater').ok,true);
+assert.equal(singleWeak.act('otti','harmonic','skater').ok,true);
+assert.deepEqual([singleWeak.party.find(p=>p.id==='nera').hp,singleWeak.party.find(p=>p.id==='nera').guard],[40,7]);
+assert.equal(singleWeak.enemies.find(e=>e.id==='skater').weakened,0);
+
+// Chorus sweep is one weakened attack event shared by all living targets.
+const weakenedChorus = new GameState();
+assert.equal(weakenedChorus.act('nera','brace','nera').ok,true);
+assert.equal(weakenedChorus.act('rill','snare','chorus').ok,true);
+assert.equal(weakenedChorus.act('otti','stun','skater').ok,true);
+assert.deepEqual(weakenedChorus.party.map(p=>[p.hp,p.guard]),[[74,24],[45,0],[60,0]]);
+assert.equal(weakenedChorus.enemies.find(e=>e.id==='chorus').weakened,0);
+
+// A real Tripline on the Hound survives WIND, then a Cut DROP, and is shared on its later DROP.
+const weakenedHound = new GameState();
+weakenedHound.waveIndex=1; weakenedHound.spawnWave();
+weakenedHound.enemies.find(e=>e.id==='needle').alive=false;
+weakenedHound.enemies.find(e=>e.id==='needle').hp=0;
+const hound = weakenedHound.enemies.find(e=>e.id==='bellows');
+assert.match(hound.intentText,/WIND · charge/);
+assert.equal(weakenedHound.act('nera','brace','nera').ok,true);
+assert.equal(weakenedHound.act('rill','snare','bellows').ok,true);
+assert.equal(weakenedHound.act('otti','harmonic','bellows').ok,true);
+assert.equal(hound.hp,26);
+assert.equal(hound.weakened,8);
+assert.equal(hound.charging,true,'WIND arms the attack without consuming Tripline');
+assert.match(hound.intentText,/DROP · 16 to all/);
+const beforeCut = weakenedHound.party.map(p=>p.hp);
+assert.equal(weakenedHound.act('nera','brace','nera').ok,true);
+assert.equal(weakenedHound.act('rill','patch','nera').ok,true);
+assert.equal(weakenedHound.act('otti','stun','bellows').ok,true);
+assert.deepEqual(weakenedHound.party.map(p=>p.hp),beforeCut,'interrupted charged attack does not damage');
+assert.deepEqual([hound.charging,hound.stunned,hound.weakened],[true,false,8]);
+assert.match(hound.intentText,/DROP · 16 to all/);
+weakenedHound.resolveEnemyPhase();
+assert.deepEqual(weakenedHound.party.map(p=>p.hp),[74,50,52],'the actual 16-point drop is reduced to 8 for every living party member');
+assert.equal(weakenedHound.party[0].guard,40,'guard still absorbs the reduced attack first');
+assert.equal(hound.weakened,0,'one resolved group attack consumes weakness once');
+
+// Regent's 20-point third-round BELL is also reduced once for the whole group.
+const weakenedRegent = new GameState();
+weakenedRegent.waveIndex=2; weakenedRegent.round=3; weakenedRegent.spawnWave();
+weakenedRegent.enemies.filter(e=>e.id!=='regent').forEach(e=>{e.hp=0;e.alive=false;});
+weakenedRegent.enemies.find(e=>e.id==='regent').weakened=8;
+weakenedRegent.refreshIntents();
+assert.match(weakenedRegent.enemies[0].intentText,/BELL · 20 to all/);
+weakenedRegent.resolveEnemyPhase();
+assert.deepEqual(weakenedRegent.party.map(p=>p.hp),[62,46,48],'Regent BELL reduces all three HP values by 12');
+assert.equal(weakenedRegent.enemies[0].weakened,0);
+console.log('PASS locked target/fallback, one-hit single-target weaken, Chorus/Hound/Regent shared weaken, and wind-up/interruption persistence');
 // An interrupted sweep alone cannot prove the damage on an uninterrupted sweep.
 const uncut = new GameState();
 uncut.waveIndex=2; uncut.round=3; uncut.spawnWave();
@@ -132,4 +216,6 @@ console.log('PASS  mark bonus, Beat gain/spend, brace, repair, weaken, and inter
 console.log('PASS  three deterministic acts, charged attack preview, dangerous finale sweep, and fixed winning route');
 console.log(`PASS  damage-only first-skill loop loses at Act ${spamCase.currentWaveNumber} · round ${spamCase.round}`);
 console.log(`RESULT ${s.status.toUpperCase()} · round ${s.round} · party ${s.party.map(p => `${p.name} ${p.hp}/${p.maxHp}`).join(' | ')}`);
+
+
 

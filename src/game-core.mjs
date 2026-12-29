@@ -217,11 +217,15 @@ export class GameState {
     return amount;
   }
 
-  hitParty(target, base, source) {
+  consumeWeakness(enemy, base) {
+    const amount = Math.max(0, base - (enemy.weakened || 0));
+    enemy.weakened = 0;
+    return amount;
+  }
+
+  hitParty(target, base) {
     if (!target?.alive) return 0;
     let amount = base;
-    const foe = this.enemies.find(e => e.id === source);
-    if (foe?.weakened) { amount = Math.max(0, amount - foe.weakened); foe.weakened = 0; }
     const absorbed = Math.min(target.guard, amount);
     target.guard -= absorbed;
     amount -= absorbed;
@@ -241,22 +245,25 @@ export class GameState {
       }
       if (e.role === 'charger' && e.charging) {
         e.charging = false;
+        const amount = this.consumeWeakness(e, e.attack);
         this.party.filter(p => p.alive).forEach(p => {
-          const hit = this.hitParty(p, e.attack, e.id);
+          const hit = this.hitParty(p, amount);
           this.note(`${e.name} dropped on ${p.name}: ${hit.dealt} HP, ${hit.absorbed} guarded.`);
         });
         return;
       }
-      const amount = e.role === 'boss' && e.intentKind === 'sweep' ? e.attack - 5 : e.attack;
+      const base = e.role === 'boss' && e.intentKind === 'sweep' ? e.attack - 5 : e.attack;
       if (e.intentKind === 'sweep') {
+        const amount = this.consumeWeakness(e, base);
         this.party.filter(p => p.alive).forEach(p => {
-          const hit = this.hitParty(p, amount, e.id);
+          const hit = this.hitParty(p, amount);
           this.note(`${e.name} fanned the stage: ${p.name} ${hit.dealt} HP, ${hit.absorbed} guarded.`);
         });
       } else {
-        const target = this.party.find(p => p.id === e.targetId && p.alive) ?? [...this.party].filter(p => p.alive).sort((a, b) => a.hp - b.hp)[0];
+        const target = this.party.find(p => p.id === e.targetId && p.alive) ?? [...this.party].filter(p => p.alive).sort((a, b) => (a.hp + a.guard) - (b.hp + b.guard))[0];
         if (!target) return;
-        const hit = this.hitParty(target, amount, e.id);
+        const amount = this.consumeWeakness(e, base);
+        const hit = this.hitParty(target, amount);
         this.note(`${e.name} hit ${target.name}: ${hit.dealt} HP, ${hit.absorbed} guarded.`);
       }
     });
@@ -290,4 +297,6 @@ export class GameState {
     });
   }
 }
+
+
 

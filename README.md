@@ -31,6 +31,7 @@ node tests/verify.mjs
 node tests/server-smoke.mjs
 ```
 
-第一条逐项比较起始素材和成品数据。在独立的 starter/ 中用 `node check-start.mjs` 只检查素材。战斗验收检查了三个引擎文件的 SHA-256、行动锁定、胜败、被打断与未被打断两种群攻路径。最后一条临时开启本机服务，检查可访问文件和响应类型后关停。各命令成功时退出码均为零。
+第一条逐项比较起始素材和成品数据。在独立的 starter/ 中用 `node check-start.mjs` 只检查素材。战斗验收检查了三个引擎文件的 SHA-256、行动锁定、胜败、原目标优先与 HP+guard 倒地替补，并检查单体和 Chorus/Hound/Regent 群攻的 Tripline 弱化、蓄势保留及打断保留。最后一条临时开启本机服务，检查可访问文件和响应类型后关停。各命令成功时退出码均为零。
 
 [来源与许可](SOURCE-AND-LICENSE.md) 区分原创工作与 PlayCanvas。 [迭代记录](ITERATION-NOTES.md) 保留设计修改及实测发现。
+
